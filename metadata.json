@@ -1,0 +1,6 @@
+{
+  "name": "CloudBlog",
+  "description": "A sophisticated, high-performance blog platform built with Next.js 14 and Supabase, featuring full auth, markdown support, and a comprehensive dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

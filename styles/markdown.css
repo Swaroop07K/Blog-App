@@ -1,0 +1,51 @@
+.prose {
+  @apply text-base leading-7 text-neutral-700;
+}
+
+.prose h1 {
+  @apply mt-8 mb-4 text-3xl font-bold tracking-tight text-neutral-900;
+}
+
+.prose h2 {
+  @apply mt-8 mb-4 text-2xl font-bold tracking-tight text-neutral-900;
+}
+
+.prose h3 {
+  @apply mt-6 mb-2 text-xl font-bold tracking-tight text-neutral-900;
+}
+
+.prose p {
+  @apply mb-4;
+}
+
+.prose ul {
+  @apply mb-4 list-disc pl-6;
+}
+
+.prose ol {
+  @apply mb-4 list-decimal pl-6;
+}
+
+.prose li {
+  @apply mb-1;
+}
+
+.prose blockquote {
+  @apply mb-4 border-l-4 border-neutral-200 pl-4 italic text-neutral-500;
+}
+
+.prose code {
+  @apply rounded bg-neutral-100 px-1 py-0.5 font-mono text-sm font-medium text-neutral-900;
+}
+
+.prose pre {
+  @apply mb-4 overflow-x-auto rounded-lg bg-neutral-900 p-4 font-mono text-sm leading-6 text-white;
+}
+
+.prose img {
+  @apply my-8 rounded-lg;
+}
+
+.prose a {
+  @apply font-medium text-neutral-900 underline underline-offset-4 decoration-neutral-200 hover:decoration-neutral-400 transition-colors;
+}

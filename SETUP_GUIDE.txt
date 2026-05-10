@@ -1,0 +1,39 @@
+CLOUD BLOG PLATFORM - SETUP GUIDE
+
+I. VERCEL DEPLOYMENT SETUP
+--------------------------
+1. Push your code to a GitHub repository.
+2. Sign in to Vercel (vercel.com) using your GitHub account.
+3. Click "New Project" and import your blog repository.
+4. In the "Configure Project" screen, locate the "Environment Variables" section.
+5. You will need to add the following keys (see Section II for values):
+   - NEXT_PUBLIC_SUPABASE_URL
+   - NEXT_PUBLIC_SUPABASE_ANON_KEY
+6. Click "Deploy". Vercel will build and host your application.
+
+II. SUPABASE SETUP (DATABASE & AUTH)
+------------------------------------
+1. Create a free account at Supabase (supabase.com).
+2. Click "New Project" and choose a name (e.g., CloudBlog) and a secure database password.
+3. Once the project is provisioned (takes ~1-2 mins), go to "Project Settings" (cog icon) -> "API".
+4. Copy the following values:
+   - Project URL -> Use this for NEXT_PUBLIC_SUPABASE_URL
+   - anon (public) key -> Use this for NEXT_PUBLIC_SUPABASE_ANON_KEY
+5. Go to the "SQL Editor" tab in the left sidebar.
+6. Click "New Query" and paste the entire contents of the file 'database/schema.sql' from your project.
+7. Click "Run" to set up your tables (profiles, posts, comments) and Row Level Security (RLS).
+8. Go to "Authentication" -> "Providers" and ensure "Email" is enabled. (Optional: Set up Google OAuth if desired).
+
+III. LOCAL DEVELOPMENT
+----------------------
+1. Copy the values from Section II into a file named '.env.local' in your root directory.
+2. Your .env.local should look like this:
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+3. Run 'npm run dev' to start the local server.
+
+IV. TROUBLESHOOTING
+-------------------
+- If you see "Supabase URL or Anon Key is missing", ensure your environment variables are correctly named and loaded.
+- If you can't log in, check the "Authentication" -> "Users" tab in Supabase to see if your user was created.
+- Ensure you have run 'schema.sql' to allow the frontend to interact with the database.
